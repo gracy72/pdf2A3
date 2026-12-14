@@ -1,0 +1,5 @@
+# Wymagania aplikacji pdf2A3
+pymupdf>=1.22
+
+# Wymagane tylko przez narzedzia/ i testy/ (ikona, podglady, test obrotu)
+Pillow>=9.0

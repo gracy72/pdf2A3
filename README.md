@@ -46,13 +46,41 @@ treść wychodziła obrócona o 90°.
 - PyMuPDF: `pip install pymupdf` (testowane na 1.28.2)
 - tkinter — w standardzie Pythona dla Windows
 
+## Narzędzia CLI (`narzedzia/`)
+
+Ta sama logika bez okna — do użycia w skryptach i z wiersza poleceń:
+
+| Plik | Do czego |
+|---|---|
+| `split_a3.py` | dzielenie/skalowanie PDF, np. `python narzedzia/split_a3.py plik.pdf --zakladka 20 --etykiety` |
+| `weryfikuj.py` | sprawdza wynik: formaty stron, nietknięte A4/A3, dokładność 1:1 kafelków |
+| `podglad.py` | podgląd wybranych stron jako PNG, np. `python narzedzia/podglad.py plik.pdf -s 1,31,33` |
+| `make_icon.py` | generuje `pdf2a3.ico` |
+
+## Testy (`testy/`)
+
+```bat
+python testy\uruchom_testy.py
+```
+
+Testy są samowystarczalne — budują własny dokument próbny (A4 + A3 + wstęgi
+990 i 1646 mm), więc nie wymagają żadnych plików zewnętrznych:
+
+- `test_core.py` — oba tryby, liczba arkuszy, nietknięte A4/A3 (porównanie renderu
+  i rotacji), dokładność 1:1 kafelków, zakładka i podpisy, anulowanie
+- `test_rotation.py` — strony z `/Rotate 270` nie tracą orientacji
+- `test_gui.py` — smoke test okna (buduje okno i zamyka po 1,5 s)
+- `probka.py` — generator dokumentu próbnego
+
 ## Pliki
 
 ```
 pdf2a3.py            apka (GUI + logika, jeden plik)
 pdf2a3.ico           ikona
 Uruchom pdf2A3.bat   launcher (pythonw.exe, bez okna konsoli)
-README.md            ten plik
+requirements.txt     pymupdf + Pillow
+narzedzia\           narzedzia CLI (wersja bez GUI, weryfikacja, podglad, ikona)
+testy\               testy automatyczne (uruchom_testy.py)
 ```
 
 ## Uwagi
